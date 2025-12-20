@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DogVsCat</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <body class="bg-[#FFCDC9] min-h-screen">
+        <header class="text-6xl font-bold m-8 text-center">Image Classifier</header>
+        <p class="text-center font-medium mb-8">Dog or Cat??</p>
+        
+        <section class="text-center mt-8 px-4">
+            {% if not prediction %}
+            <form action="/" method="post" enctype="multipart/form-data" id="uploadForm">
+                <label for="file_input" class="block mb-2.5 text-sm font-normal">Upload File</label>
+                <input type="file" name="imagefile" id="imageInput" accept="image/*" onchange="previewImage(event)" class="
+                file:m-5
+                file:bg-[#FFCDC9]
+                file:px-6
+                file:py-3
+                file:border-none
+                file:rounded-full
+                file:cursor-pointer
+                file:shadow-sm
+                bg-[#FEEAC9]
+                rounded-full
+                shadow-md
+                mr-4
+                ">
+                <button type="submit" class="
+                text-white 
+                bg-[#FD7979]
+                box-border
+                border
+                border-transparent
+                hover:bg-[#fc6565]
+                focus:ring-4
+                focus:ring-[#FD7979]
+                shadow-md
+                font-medium
+                leading-5
+                rounded-full
+                text-sm
+                px-4
+                py-2.5
+                cursor-pointer
+                focus:outline-none
+                ">UPLOAD</button>
+            </form>
+            {% endif %}
+            
+            {% if prediction %}
+            <div class="max-w-4xl mx-auto mt-12 bg-white rounded-3xl shadow-2xl p-8">
+                <h2 class="text-3xl font-bold text-[#FD7979] mb-6">Result</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <!-- Left side: Image -->
+                    <div class="flex justify-center">
+                        <div class="bg-[#FEEAC9] rounded-2xl p-4 shadow-lg">
+                            <img src="{{ image_data }}" alt="Uploaded image" class="rounded-xl max-w-full h-auto max-h-96 object-contain">
+                        </div>
+                    </div>
+                    
+                    <!-- Right side: Prediction -->
+                    <div class="flex flex-col justify-center items-center md:items-start space-y-4">
+                        <div class="text-left">
+                            <p class="text-gray-600 text-lg mb-2">Prediction:</p>
+                            <p class="text-4xl font-bold text-[#FD7979]">{{ prediction }}</p>
+                        </div>
+                        
+                        <!-- Visual confidence indicator -->
+                        <div class="w-full">
+                            <p class="text-sm text-gray-600 mb-2">Confidence Level</p>
+                            <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+                                <div class="bg-gradient-to-r from-[#FD7979] to-[#fc6565] h-4 rounded-full transition-all duration-500" style="width: {{ confidence | default('0') }}%"></div>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-1">{{ confidence }}%</p>
+                        </div>
+                        
+                        <a href="/" class="mt-4 text-white bg-[#FD7979] hover:bg-[#fc6565] font-medium rounded-full text-sm px-6 py-2.5 shadow-md inline-block text-center decoration-none">
+                            Try Another Image
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </section>
+        
+        <script>
+            function previewImage(event) {
+                // This just validates the file is selected
+                const file = event.target.files[0];
+                if (file) {
+                    console.log('Image selected:', file.name);
+                }
+            }
+        </script>
+    </body>
+</html>
